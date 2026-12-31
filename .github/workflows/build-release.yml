@@ -37,13 +37,19 @@ jobs:
           SHIKIMORI_CLIENT_ID: ${{ secrets.SHIKIMORI_CLIENT_ID }}
           SHIKIMORI_CLIENT_SECRET: ${{ secrets.SHIKIMORI_CLIENT_SECRET }}
 
+      - name: Get version tag
+        id: ver
+        shell: bash
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Create Published Release
         uses: softprops/action-gh-release@v2
         if: success()
         with:
           draft: false
           prerelease: false
-          name: AniXFlow ${{ github.ref_name }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || steps.ver.outputs.tag }}
+          name: AniPeak ${{ github.ref_type == 'tag' && github.ref_name || steps.ver.outputs.tag }}
           files: |
             out/make/**/*
         env:

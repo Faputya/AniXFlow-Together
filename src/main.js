@@ -230,7 +230,7 @@ let isQuitting = false;
 
 // Единственный источник обновлений — репозиторий этого форка. Другие адреса не используются:
 // ни автообновление (Squirrel), ни запасная проверка через GitHub API не обращаются к чужим репозиториям.
-const UPDATE_REPO = 'Faputya/AniPeak-Together';
+const UPDATE_REPO = 'Faputya/AniXFlow-Together';
 const server = 'https://update.electronjs.org';
 const feed = `${server}/${UPDATE_REPO}/${process.platform}-${process.arch}/${app.getVersion()}`;
 const isOwnUpdateUrl = (u) => typeof u === 'string' && u.startsWith(`${server}/${UPDATE_REPO}/`);
@@ -325,7 +325,6 @@ async function checkForUpdatesGitHub() {
 }
 
 function initAutoUpdater() {
-  return; // обновления из старого репозитория отключены
   if (!SettingsFirst.AutoUpdate) return;
 
   if (app.isPackaged) {

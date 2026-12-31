@@ -42,14 +42,14 @@ jobs:
       - name: Upload Beta Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AniXFlow-BETA-Windows
+          name: AniPeak-BETA-Windows
           path: out/make/**/*
           retention-days: 14
       - name: Publish installer to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: together-beta-${{ github.run_number }}
-          name: AniXFlow Together beta ${{ github.run_number }}
+          name: AniPeak beta ${{ github.run_number }}
           prerelease: true
           files: out/make/**/*.exe    
           

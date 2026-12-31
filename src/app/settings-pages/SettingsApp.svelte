@@ -1,4 +1,6 @@
 <script>
+    import { newYear } from "../components/stores/newYear.js";
+    import { navLayout } from "../components/stores/navLayout.js";
     import Separator from "../components/elements/Separator.svelte";
     import CheckboxElement from "../components/settings/CheckboxElement.svelte";
     import TitleElement from "../components/settings/TitleElement.svelte";
@@ -272,6 +274,22 @@
     <Separator width="75%" />
 
     <TitleElement title="Внешний вид" />
+
+    <DropdownElement
+        title="Новогоднее оформление"
+        values={[{ label: "Включено", value: "on" }, { label: "Выключено", value: "off" }]}
+        value={$newYear}
+        placeholder="Новогоднее оформление"
+        onChangeCallback={(e, v) => newYear.set(v)}
+    />
+
+    <DropdownElement
+        title="Расположение меню (клавиша Tab)"
+        values={[{ label: "Сбоку", value: "side" }, { label: "Островок снизу", value: "island" }]}
+        value={$navLayout}
+        placeholder="Выберите расположение"
+        onChangeCallback={(e, v) => navLayout.set(v)}
+    />
 
     <DropdownElement
         title="Тема"

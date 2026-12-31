@@ -329,7 +329,7 @@
                 </div>
                 {#if local.running}
                     <span class="wt-note">
-                        Сервер запущен (порт {local.port}). Адрес подставлен выше. Если Windows спросит разрешение для AniXFlow,
+                        Сервер запущен (порт {local.port}). Адрес подставлен выше. Если Windows спросит разрешение для AniPeak,
                         разрешите доступ и в частных, и в общественных сетях: Radmin часто считается общественной.
                     </span>
                     <div class="wt-addrs flex-column">

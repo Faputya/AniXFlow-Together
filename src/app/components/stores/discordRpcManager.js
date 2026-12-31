@@ -20,10 +20,7 @@ export class DiscordRpcManager {
                 label: "Ссылка на релиз",
                 url: `https://anixart.app/release/${this.releaseId}`,
             },
-            {
-                label: "Ссылка на клиент",
-                url: "https://github.com/MjKey/AniXFlow",
-            },
+            
         ];
     }
 
@@ -45,7 +42,7 @@ export class DiscordRpcManager {
             state: episodeName ? `${episodeName}` : "",
             details: this.releaseTitle,
             largeImageKey: "anidesk-transparent",
-            largeImageText: "AniXFlow - Anixart Client",
+            largeImageText: "AniPeak",
             startTimestamp: start,
             ...(end ? { endTimestamp: end } : {}),
             instance: true,
@@ -65,7 +62,7 @@ export class DiscordRpcManager {
             state: episodeName ? `${episodeName}` : "",
             details: this.releaseTitle,
             largeImageKey: "anidesk-transparent",
-            largeImageText: "AniXFlow - Anixart Client",
+            largeImageText: "AniPeak",
             instance: true,
             buttons: this._getButtons(),
         });

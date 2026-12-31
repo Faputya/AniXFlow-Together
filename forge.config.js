@@ -7,9 +7,9 @@ module.exports = {
     asar: {
       unpack: "**/{node_modules/@ffmpeg-installer/**,node_modules/ffmpeg-installer/**}"
     },
-    appBundleId: "com.mjkey.anixflow",
-    name: "AniXFlow",
-    appCopyright: "AniXFlow",
+    appBundleId: "com.anipeak.app",
+    name: "AniPeak",
+    appCopyright: "AniPeak",
     icon: "icon/icon",
   },
   rebuildConfig: {},
@@ -17,10 +17,9 @@ module.exports = {
     {
       name: '@electron-forge/maker-squirrel',
       config: {
-        name: 'AniXFlow',
-        authors: 'AniXFlow',
-        iconUrl: "https://raw.githubusercontent.com/MjKey/AniXFlow/main/public/assets/icons/anixflow-icon.png",
-        setupExe: `AniXFlow-${package.version}-win32.exe`,
+        name: 'AniPeak',
+        authors: 'AniPeak',
+        setupExe: `AniPeak-${package.version}-win32.exe`,
         setupIcon: 'icon/icon.ico',
         loadingGif: 'icon/install-anim.gif'
       },
@@ -33,11 +32,10 @@ module.exports = {
       name: '@electron-forge/maker-deb',
       config: {
         options: {
+          maintainer: 'AniPeak',
           name: "anixflow",
-          productName: "AniXFlow",
+          productName: "AniPeak",
           icon: "icon/icon.ico",
-          maintainer: 'MjKey',
-          homepage: "https://github.com/MjKey/AniXFlow",
         }
       },
     },

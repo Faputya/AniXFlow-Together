@@ -149,6 +149,7 @@ export default {
     ],
 
     themeValues: [
+        { label: "Темнющая (AMOLED)", value: "amoled" },
         { label: "Темная", value: "dark" },
         { label: "Светлая (Не оптимизированная)", value: "light" }
     ],

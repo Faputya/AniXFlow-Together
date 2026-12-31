@@ -1,4 +1,5 @@
 <script>
+    import Snow from "./components/gui/Snow.svelte";
     import { Pages } from "./pages.js";
     import TitleBar from "./components/gui/TitleBar.svelte";
     import LeftMenu from "./components/gui/LeftMenu.svelte";
@@ -71,11 +72,9 @@
         type: 3,
         state: "Ожидание...",
         largeImageKey: "anidesk-transparent",
-        largeImageText: "AniXFlow - Anixart Client",
+        largeImageText: "AniPeak",
         instance: true,
-        buttons: [
-            { label: "Ссылка на клиент", url: "https://github.com/MjKey/AniXFlow" },
-        ],
+        
     });
 
     window.waitForElm = (selector) => {
@@ -101,7 +100,7 @@
     // Network Timeout Patch (8-second timeout for non-critical requests + cancellation manager)
     window.addEventListener('unhandledrejection', (event) => {
         if (event.reason && String(event.reason).includes('[AnixartJS]')) {
-            console.warn('[AniXFlow Suppressed API Error]:', event.reason.message || event.reason);
+            console.warn('[AniPeak Suppressed API Error]:', event.reason.message || event.reason);
             event.preventDefault();
         }
     });
@@ -468,6 +467,7 @@
 <main>
     {#if !isFullscreen}
         <TitleBar />
+        <Snow />
     {/if}
     <div class="main-content" class:fullscreen={isFullscreen}>
         <LeftMenu

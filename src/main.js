@@ -218,7 +218,7 @@ const { SibnetParser } = require('anixartjs');
 
 const isDebugMode = process.argv.includes('--debug') || process.argv.includes('-d');
 if (isDebugMode) {
-  console.log('[DEBUG] Running AniXFlow in DEBUG mode');
+  console.log('[DEBUG] Running AniPeak in DEBUG mode');
 }
 
 /**
@@ -230,7 +230,7 @@ let isQuitting = false;
 
 // Единственный источник обновлений — репозиторий этого форка. Другие адреса не используются:
 // ни автообновление (Squirrel), ни запасная проверка через GitHub API не обращаются к чужим репозиториям.
-const UPDATE_REPO = 'Faputya/AniXFlow-Together';
+const UPDATE_REPO = 'Faputya/AniPeak-Together';
 const server = 'https://update.electronjs.org';
 const feed = `${server}/${UPDATE_REPO}/${process.platform}-${process.arch}/${app.getVersion()}`;
 const isOwnUpdateUrl = (u) => typeof u === 'string' && u.startsWith(`${server}/${UPDATE_REPO}/`);
@@ -300,7 +300,7 @@ async function checkForUpdatesGitHub() {
   const currentVersion = app.getVersion();
   try {
     const res = await net.fetch(`https://api.github.com/repos/${UPDATE_REPO}/releases/latest`, {
-      headers: { "User-Agent": "AniXFlowApp" }
+      headers: { "User-Agent": "AniPeakApp" }
     });
     if (res.ok) {
       const data = await res.json();
@@ -325,6 +325,7 @@ async function checkForUpdatesGitHub() {
 }
 
 function initAutoUpdater() {
+  return; // обновления из старого репозитория отключены
   if (!SettingsFirst.AutoUpdate) return;
 
   if (app.isPackaged) {
@@ -361,7 +362,7 @@ function initAutoUpdater() {
       const dialogOpts = {
         type: 'info',
         buttons: ['Перезапустить и обновить', 'Позже'],
-        title: 'Обновление AniXFlow',
+        title: 'Обновление AniPeak',
         message: process.platform === 'win32' ? (releaseName || 'Новая версия готова!') : releaseName,
         detail: 'Новая версия успешно скачана. Перезапустить приложение сейчас для установки?'
       };
@@ -447,11 +448,11 @@ function createTray() {
   const iconPath = getAppIconPath();
   const trayIcon = fs.existsSync(iconPath) ? nativeImage.createFromPath(iconPath) : nativeImage.createEmpty();
   tray = new Tray(trayIcon);
-  tray.setToolTip('AniXFlow');
+  tray.setToolTip('AniPeak');
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: 'Показать AniXFlow',
+      label: 'Показать AniPeak',
       click: () => {
         if (mainWindow) {
           if (mainWindow.isMinimized()) mainWindow.restore();
@@ -488,7 +489,7 @@ function createDebugWindow() {
   debugWindow = new BrowserWindow({
     width: 850,
     height: 600,
-    title: 'AniXFlow — Live Debug Console',
+    title: 'AniPeak — Live Debug Console',
     icon: getAppIconPath(),
     autoHideMenuBar: true,
     webPreferences: {
@@ -673,7 +674,7 @@ app.on('ready', () => {
   }
 
   if (process.platform === 'win32') {
-    app.setAppUserModelId('com.mjkey.anixflow');
+    app.setAppUserModelId('com.anipeak.app');
   }
   initDownloader();
   watchInvite.init({ app, ipcMain, getMainWindow: () => mainWindow });
@@ -863,7 +864,7 @@ ipcMain.handle("notify:send", (_, { title, body, releaseId }) => {
   if (!Notification.isSupported()) return false;
   const iconPath = path.join(__dirname, 'public', 'assets', 'icons', 'anixflow-icon.png');
   const notif = new Notification({
-    title: title || 'AniXFlow',
+    title: title || 'AniPeak',
     body: body || '',
     icon: fs.existsSync(iconPath) ? iconPath : undefined
   });
@@ -936,7 +937,7 @@ ipcMain.handle("shikimori:exchangeCode", async (_, { authCode, domain, clientId,
   const SHIKI_CLIENT_ID = clientId || process.env.SHIKIMORI_CLIENT_ID || '';
   const SHIKI_CLIENT_SECRET = clientSecret || process.env.SHIKIMORI_CLIENT_SECRET || '';
   const SHIKI_REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob";
-  const userAgent = "AniXFlowApp/1.1 (Desktop; Windows; https://github.com/MjKey/AniXFlow)";
+  const userAgent = "AniPeakApp/1.1 (Desktop; Windows)";
 
   try {
     const tokenUrl = `https://${domain || 'shikimori.io'}/oauth/token`;
@@ -991,7 +992,7 @@ ipcMain.handle("shikimori:refreshToken", async (_, { refreshToken, domain, clien
 
   const SHIKI_CLIENT_ID = clientId || process.env.SHIKIMORI_CLIENT_ID || '';
   const SHIKI_CLIENT_SECRET = clientSecret || process.env.SHIKIMORI_CLIENT_SECRET || '';
-  const userAgent = "AniXFlowApp/1.1 (Desktop; Windows; https://github.com/MjKey/AniXFlow)";
+  const userAgent = "AniPeakApp/1.1 (Desktop; Windows)";
 
   try {
     const tokenUrl = `https://${domain || 'shikimori.io'}/oauth/token`;

@@ -3,6 +3,7 @@
  * Используется как аргумент updateViewportComponent() вместо магических чисел.
  */
 export const Pages = Object.freeze({
+    FEED: 15,
     HOME:            0,
     BOOKMARKS:       1,
     FRIENDS:         2,

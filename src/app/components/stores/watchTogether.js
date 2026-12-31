@@ -128,7 +128,7 @@ export function formatCode(code) {
 export function buildInvite(code, serverUrl) {
     const server = normalizeServerUrl(serverUrl);
     const link = `anixflow-join://${code}` + (server ? `?server=${encodeURIComponent(server)}` : "");
-    const text = `Смотрим аниме вместе в AniXFlow! Код комнаты: ${formatCode(code)}\n${link}`;
+    const text = `Смотрим аниме вместе в AniPeak! Код комнаты: ${formatCode(code)}\n${link}`;
     return { code, link, text };
 }
 
@@ -352,7 +352,7 @@ export class SyncClient {
                 // сервер в локальной/виртуальной сети не «спит»: будить нечего, причина в сети или адресе
                 throw new Error(
                     "Не удалось подключиться к серверу. Проверьте, что сервер запущен, что Radmin VPN (или ZeroTier) " +
-                    "подключён у обоих и что Windows разрешила AniXFlow принимать подключения (брандмауэр)."
+                    "подключён у обоих и что Windows разрешила AniPeak принимать подключения (брандмауэр)."
                 );
             }
         }

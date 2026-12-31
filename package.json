@@ -20,8 +20,8 @@
   "keywords": [
     "anixart"
   ],
-  "author": "AniXFlow",
-  "license": "ISC",
+  "author": "AniPeak",
+  "license": "GPL-2.0-only",
   "devDependencies": {
     "vitest": "^2.1.8",
     "@babichjacob/svelte-localstorage": "^1.1.2",

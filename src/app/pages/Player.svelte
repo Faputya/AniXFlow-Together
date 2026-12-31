@@ -60,6 +60,19 @@
     let timeout;
     let mainDiv;
     let currentEpisode;
+
+    $: saveLast(currentEpisode);
+    function saveLast(ep) {
+        if (!ep || !args?.release) return;
+        try {
+            localStorage.setItem("lastWatch", JSON.stringify({
+                release: args.release, episodes: args.episodes, currentEpisode: ep, isOffline: args.isOffline,
+            }));
+        } catch {}
+    }
+    onMount(() => {
+        if (args?.resume) setTimeout(() => playVideo(args.currentEpisode), 300);
+    });
     let startTimestamp;
 
     let progressPercent = 0;

@@ -148,3 +148,30 @@ body {
 .hide-scroll::-webkit-scrollbar {
   display: none;
 }
+.nav-island #viewport { padding-bottom: 100px; box-sizing: border-box; }
+
+.amoled-theme {
+  --background-color: #000;
+  --alt-background-color: #0a0a0a;
+  --skeleton-background-color: #0d0d0d;
+  --skeleton-animation-color: #1a1a1a;
+  --select-button-left-color: #111111;
+  --click-on-button-player-color: #0f0f0f;
+  --comment-spoiler-color: #0f0f0f7c;
+  --select-button-color: #141414;
+  --alt-gray-background-color: #161616;
+  --rate-back-color: #555555;
+  --player-middle-button: #1a191950;
+  --main-text-color: rgb(216 213 208);
+  --secondary-text-color: rgb(175 168 158);
+  --third-text-color: rgb(161, 155, 146);
+  --gray-btn: #6A6A6A;
+  --settings-dropdown-selected-color: rgb(49, 48, 45);
+  color: var(--main-text-color);
+}
+
+.new-year .island .top-menu-content { position: relative; }
+.new-year .island .top-menu-content::after, .new-year .feed nav::after, .new-year .continue::after {
+    content: ""; position: absolute; left: 24px; right: 24px; top: -5px; height: 9px; pointer-events: none;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0 10Q5 1 15 4T35 3T60 4T82 2T100 10Z' fill='%23e8ecf8'/></svg>") 0 0 / 100% 100%;
+}

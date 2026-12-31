@@ -1,6 +1,6 @@
 <script>
     export let subTitle;
-    export let title = "AniXFlow";
+    export let title = "AniPeak";
 </script>
 
 <svelte:head>

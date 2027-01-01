@@ -148,7 +148,7 @@ body {
 .hide-scroll::-webkit-scrollbar {
   display: none;
 }
-.nav-island #viewport { padding-top: 64px; padding-bottom: 100px; box-sizing: border-box; }
+.nav-island:has(.left-menu:not(.hide)) #viewport { padding-top: 64px; padding-bottom: 100px; box-sizing: border-box; }
 
 .amoled-theme {
   --background-color: #000;

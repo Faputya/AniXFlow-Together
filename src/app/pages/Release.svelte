@@ -102,6 +102,8 @@
     }
 </script>
 
+<i class="glow-page" hidden></i>
+
 {#await releasePromise}
     <Preloader />
 {:then r}

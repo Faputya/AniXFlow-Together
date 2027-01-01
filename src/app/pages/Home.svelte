@@ -88,6 +88,8 @@
     });
 </script>
 
+<i class="glow-page" hidden></i>
+
 <MetaInfo subTitle="Главная" />
 
 <div class="releases-type flex-row">

@@ -179,13 +179,6 @@ body {
 .new-year:not(.nav-island) #viewport .releases-type, .new-year:not(.nav-island) #viewport .feed nav { margin-top: 56px; top: 56px; }
 
 .releases-type .selected, .left-menu .top-menu-content .selected { translate: 0 -4px; }
-.topbar { position: fixed; z-index: 15; pointer-events: none; transition: height .35s;
-    background: linear-gradient(var(--background-color) 78%, transparent); }
-.topbar::before { content: ""; position: absolute; inset: 0; opacity: .4; transition: opacity .35s;
-    background: linear-gradient(110deg, var(--bar-a), var(--bar-b), var(--bar-a)); background-size: 250% 100%;
-    animation: barflow 16s ease-in-out infinite alternate; mask-image: linear-gradient(to top left, transparent 5%, #000 75%); }
-.bar-min .topbar::before { opacity: .12; }
-@keyframes barflow { to { background-position: 100% 0; } }
 #viewport .releases-type, #viewport .feed nav { transition: top .35s; }
 .bar-min #viewport .releases-type, .bar-min #viewport .feed nav { top: 8px !important; }
 .nav-island.bar-min #viewport .releases-type, .nav-island.bar-min #viewport .feed nav { top: -56px !important; }
@@ -199,3 +192,16 @@ body {
 #viewport .settings-page > div > div:not([class*="separator"], :empty) { background: rgb(128 128 140 / .11); border-radius: 20px;
     padding: 16px 18px; margin: 6px 0; box-sizing: border-box; }
 #viewport .settings-page :is([class*="separator"], hr) { display: none; }
+
+@property --glow-a { syntax: "<color>"; inherits: false; initial-value: #8b5cf6; }
+@property --glow-b { syntax: "<color>"; inherits: false; initial-value: #ec4899; }
+#viewport:has(.glow-page) {
+    --glow-a: var(--bar-a); --glow-b: var(--bar-b);
+    background-image: linear-gradient(to bottom, transparent, var(--background-color) 280px),
+        linear-gradient(100deg, color-mix(in srgb, var(--glow-a) 28%, var(--background-color)), color-mix(in srgb, var(--glow-b) 28%, var(--background-color)));
+    background-size: 100% 280px; background-repeat: no-repeat; background-attachment: local;
+    animation: glow 14s ease-in-out infinite alternate;
+}
+@keyframes glow { to { --glow-a: var(--bar-b); --glow-b: var(--bar-a); } }
+.nav-island .left-menu.island .bottom-menu-content, .nav-island .left-menu.island .avatar-slot {
+    background: var(--alt-background-color); border-radius: 28px; }

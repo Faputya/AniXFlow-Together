@@ -278,7 +278,7 @@
     />
 
     <div class="color-row">
-        <span>Цвета верхней панели</span>
+        <span>Цвета свечения на главной и странице аниме</span>
         {#each [0, 1] as i}
             <input type="color" aria-label="Цвет {i + 1}" value={$barColors[i]}
                 oninput={(e) => barColors.update((c) => c.map((v, k) => (k === i ? e.target.value : v)))} />

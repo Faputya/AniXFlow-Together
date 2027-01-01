@@ -1,4 +1,5 @@
 <script>
+    import PostActions from "../components/elements/PostActions.svelte";
     import { onMount } from "svelte";
     const tabs = ["Моя лента", "Свежее", "☆"];
     let tab = 0, page = 0, items = [], channels = [], state = "load", run = 0;
@@ -59,7 +60,8 @@
             <article>
                 <header><img src={a.channel?.avatar} alt="" /><div><b>{a.channel?.title}</b><small>{date(a.creation_date)}</small></div></header>
                 <details><summary>{text(a).slice(0, 280)}{text(a).length > 280 ? "… Показать ещё" : ""}</summary><p>{text(a).slice(280)}</p></details>
-                {#if image(a)}<img class="media" src={image(a)} alt="" loading="lazy" />{/if}
+                {#if image(a)}<img class="media" src={image(a)} alt="" loading="lazy" decoding="async" />{/if}
+                <PostActions post={a} />
             </article>
         {/if}
     {/each}

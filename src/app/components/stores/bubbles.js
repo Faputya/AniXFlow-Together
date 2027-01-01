@@ -4,24 +4,25 @@ function bubble(host) {
     pill.className = "gum";
     host.prepend(pill);
     let last = null;
-    const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + "px"]));
     return () => {
         const skip = host.closest(".island") ? ":not(.avatar-slot *, .search-slot *)" : ":not(.avatar-slot *)";
         const el = !host.closest("[data-flying]") && host.querySelector(".selected" + skip);
         pill.style.opacity = el ? 1 : 0;
         if (!el) return void (last = null);
-        const h = host.getBoundingClientRect(), r = el.getBoundingClientRect();
-        const to = { left: r.left - h.left + 3, top: r.top - h.top + 3, width: r.width - 6, height: r.height - 6 };
-        if (last && Object.keys(to).every((k) => Math.abs(to[k] - last[k]) < 1)) return;
-        Object.assign(pill.style, px(to));
-        if (last) {
-            const left = Math.min(last.left, to.left), top = Math.min(last.top, to.top);
-            const mid = { left, top,
-                width: Math.max(last.left + last.width, to.left + to.width) - left,
-                height: Math.max(last.top + last.height, to.top + to.height) - top };
-            pill.animate([px(last), { ...px(mid), offset: 0.45 }, px(to)], { duration: 420, easing: "ease-in-out" });
+        // offsetTop не зависит от анимаций подъёма; -4 = высота «приподнятой» вкладки
+        Object.assign(pill.style, { left: el.offsetLeft + 3 + "px", top: el.offsetTop - 1 + "px",
+            width: el.offsetWidth - 6 + "px", height: el.offsetHeight - 6 + "px" });
+        if (last && last !== el && last.isConnected) {
+            const ghost = pill.cloneNode();
+            Object.assign(ghost.style, { left: last.offsetLeft + 3 + "px", top: last.offsetTop - 1 + "px",
+                width: last.offsetWidth - 6 + "px", height: last.offsetHeight - 6 + "px" });
+            host.append(ghost);
+            ghost.animate([{ scale: 1, opacity: 1 }, { scale: 0.25, opacity: 0, translate: "0 8px" }], 320).onfinish = () => ghost.remove();
+            pill.animate([{ scale: 0.25, opacity: 0 }, { scale: 1.14, opacity: 1, offset: 0.6 }, { scale: 0.96, offset: 0.8 }, { scale: 1 }], 460);
+            last.animate([{ translate: "0 -4px" }, { translate: "0 5px", offset: 0.45 }, { translate: "0 0" }], 400);
+            el.animate([{ translate: "0 0" }, { translate: "0 3px", offset: 0.2 }, { translate: "0 -10px", offset: 0.6 }, { translate: "0 -4px" }], 460);
         }
-        last = to;
+        last = el;
     };
 }
 

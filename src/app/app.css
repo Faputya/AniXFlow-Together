@@ -177,3 +177,25 @@ body {
 #viewport .releases-type .releases-type-title { position: relative; z-index: 1; flex: 0 1 auto; width: auto; min-width: 0; height: 44px;
     margin: 0; padding: 0 22px; justify-content: center; align-items: center; white-space: nowrap; border: 0; border-radius: 24px; background: none; }
 .new-year:not(.nav-island) #viewport .releases-type, .new-year:not(.nav-island) #viewport .feed nav { margin-top: 56px; top: 56px; }
+
+.releases-type .selected, .left-menu .top-menu-content .selected { translate: 0 -4px; }
+.topbar { position: fixed; z-index: 15; pointer-events: none; transition: height .35s;
+    background: linear-gradient(var(--background-color) 78%, transparent); }
+.topbar::before { content: ""; position: absolute; inset: 0; opacity: .4; transition: opacity .35s;
+    background: linear-gradient(110deg, var(--bar-a), var(--bar-b), var(--bar-a)); background-size: 250% 100%;
+    animation: barflow 16s ease-in-out infinite alternate; mask-image: linear-gradient(to top left, transparent 5%, #000 75%); }
+.bar-min .topbar::before { opacity: .12; }
+@keyframes barflow { to { background-position: 100% 0; } }
+#viewport .releases-type, #viewport .feed nav { transition: top .35s; }
+.bar-min #viewport .releases-type, .bar-min #viewport .feed nav { top: 8px !important; }
+.nav-island.bar-min #viewport .releases-type, .nav-island.bar-min #viewport .feed nav { top: -56px !important; }
+
+#viewport .settings .settings-left-menu { background: none; border: 0; gap: 8px; padding: 16px; box-sizing: border-box;
+    position: sticky; top: 0; align-self: flex-start; height: calc(100vh - 30px); overflow-y: auto; }
+.nav-island #viewport .settings .settings-left-menu { height: calc(100vh - 200px); }
+#viewport .settings .settings-category { width: 100%; margin: 0; padding: 12px 16px; border-radius: 16px; background: rgb(128 128 140 / .13); }
+#viewport .settings .selected-category { background: rgb(128 128 140 / .32); }
+#viewport .settings .logout { margin-top: auto; width: auto; align-self: flex-start; }
+#viewport .settings-page > div > div:not([class*="separator"], :empty) { background: rgb(128 128 140 / .11); border-radius: 20px;
+    padding: 16px 18px; margin: 6px 0; box-sizing: border-box; }
+#viewport .settings-page :is([class*="separator"], hr) { display: none; }

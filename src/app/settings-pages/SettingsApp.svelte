@@ -1,4 +1,5 @@
 <script>
+    import { barColors } from "../components/stores/barColors.js";
     import { newYear } from "../components/stores/newYear.js";
     import { navLayout } from "../components/stores/navLayout.js";
     import Separator from "../components/elements/Separator.svelte";
@@ -172,13 +173,6 @@
     />
 
     <CheckboxElement
-        title="Включить DevTools"
-        description="Позволяет использовать DevTools в приложении."
-        value={baseSettings?.EnableDevTools ?? false}
-        onChangeCallback={(e) => updateMainKey("EnableDevTools", e)}
-    />
-
-    <CheckboxElement
         title="Включить CDN Прокси"
         description="Обход блокировок и проксирование постеров аниме через CDN."
         value={baseSettings?.EnableCdnProxy ?? false}
@@ -282,6 +276,14 @@
         placeholder="Новогоднее оформление"
         onChangeCallback={(e, v) => newYear.set(v)}
     />
+
+    <div class="color-row">
+        <span>Цвета верхней панели</span>
+        {#each [0, 1] as i}
+            <input type="color" aria-label="Цвет {i + 1}" value={$barColors[i]}
+                oninput={(e) => barColors.update((c) => c.map((v, k) => (k === i ? e.target.value : v)))} />
+        {/each}
+    </div>
 
     <DropdownElement
         title="Расположение меню (клавиша Tab)"

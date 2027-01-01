@@ -1,4 +1,5 @@
 <script>
+    import TopBar from "./components/gui/TopBar.svelte";
     import Snow from "./components/gui/Snow.svelte";
     import { Pages } from "./pages.js";
     import TitleBar from "./components/gui/TitleBar.svelte";
@@ -468,6 +469,7 @@
     {#if !isFullscreen}
         <TitleBar />
         <Snow />
+        <TopBar />
     {/if}
     <div class="main-content" class:fullscreen={isFullscreen}>
         <LeftMenu

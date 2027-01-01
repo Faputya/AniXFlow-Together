@@ -24,6 +24,10 @@
             <span in:twist out:twist={{ out: true }}>{egg ? "форк от MjKey" : "AniPeak"}</span>
         {/key}
     </button>
+    <div class="versions">
+        <span>Версия {window.versions.anidesk}</span>
+        <span>NodeJS {window.versions.node} · Electron {window.versions.electron} · Chrome {window.versions.chrome}</span>
+    </div>
 </div>
 
 <style>
@@ -31,4 +35,5 @@
     .name { display: grid; background: none; border: 0; cursor: pointer; user-select: none;
         font-size: 32px; font-weight: bold; color: var(--main-text-color); }
     .name span { grid-area: 1 / 1; display: block; }
+    .versions { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 24px; color: var(--third-text-color); }
 </style>

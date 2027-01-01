@@ -548,21 +548,10 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       sandbox: true,
-      devTools: SettingsFirst.EnableDevTools || isDebugMode
+      devTools: false
     },
     icon: getAppIconPath(),
     show: false,
-  });
-
-  if (SettingsFirst.EnableDevTools) {
-    mainWindow.webContents.openDevTools({ mode: 'detach' });
-  }
-
-  mainWindow.webContents.on('before-input-event', (event, input) => {
-    if (input.key === 'F12' || (input.control && input.shift && input.key.toLowerCase() === 'i')) {
-      mainWindow.webContents.toggleDevTools();
-      event.preventDefault();
-    }
   });
 
   if (isDev()) {

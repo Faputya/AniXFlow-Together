@@ -2,10 +2,10 @@
     import { onMount } from "svelte";
     import { newYear } from "../stores/newYear.js";
     let canvas, W, H, hidden = false, balls = [], drag = null, uid = 0;
-    const N = 48, MAX = 13;
-    let snow = Array.from({ length: N }, () => 7 + Math.random() * 5);
+    const N = 48, MAX = 9;
+    let snow = Array.from({ length: N }, () => 5 + Math.random() * 4);
     let box = null, sparks = [], cap = "";
-    const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.03 + Math.random() * 0.05, p: Math.random() * 6 }));
+    const flakes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.03 + Math.random() * 0.05, p: Math.random() * 6 }));
     const span = () => ({ x0: box.left + 24, w: box.width - 48 });
     const column = (x) => Math.floor(((x - span().x0) / span().w) * N);
     const covered = (b) => balls.some((o) => o.on === b.id);
@@ -104,7 +104,7 @@
         const b = drag.b;
         drag = null;
         if (b.r < 8) return void (balls = balls.filter((o) => o !== b));
-        const base = balls.find((o) => o !== b && !covered(o) && height(o) < 3 && Math.abs(o.x - b.x) < o.r);
+        const base = balls.find((o) => o !== b && !covered(o) && height(o) < 2 && Math.abs(o.x - b.x) < o.r);
         if (base) {
             b.r = Math.min(b.r, base.r * 0.8);
             b.on = base.id;
@@ -122,7 +122,7 @@
 
 {#if $newYear === "on" && !hidden}
     <canvas bind:this={canvas} width={W} height={H}></canvas>
-    <svg width={W} height={H} style:display={box ? null : "none"}>
+    <svg width={W} height={H} style:display={box && box.top > 70 ? null : "none"}>
         {#if box}
             <path d={cap} fill="#eef2ff" />
             <rect class="hit" x={box.left + 18} y={box.top - 15} width={Math.max(0, box.width - 36)} height="17" fill="transparent" role="presentation" onmousedown={roll} />

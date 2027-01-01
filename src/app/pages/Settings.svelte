@@ -31,28 +31,15 @@
         <span class="settings-title">Основное</span>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[0]} onclick={() => setPage(views[0], null)}>Настройки пользователя</button>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[1]} onclick={() => setPage(views[1], null)}>Настройки приложения</button>
-        <Separator marginRight={22}/>
         <span class="settings-title">Воспроизведение</span>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[2]} onclick={() => setPage(views[2], null)}>Настройки плеера</button>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[3]} onclick={() => setPage(views[3], null)}>Настройки воспроизведения</button>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[4]} onclick={() => setPage(views[4], null)}>Улучшение качества</button>
-        <Separator marginRight={22}/>
         <button class="settings-category flex-row" class:selected-category={viewInfo.page == views[5]} onclick={() => setPage(views[5], null)}>О программе</button>
-        <Separator marginRight={22}/>
-        <button class="settings-category flex-row" disabled={!anixApi.client.token} class:disabled={!anixApi.client.token} onclick={() => {
+        <button class="settings-category flex-row logout" disabled={!anixApi.client.token} class:disabled={!anixApi.client.token} onclick={() => {
             user_token.set(null);
             location.reload();
         }}>Выйти</button>
-        <Separator marginRight={22}/>
-        <div class="build-info flex-column">
-            <span class="third-text">AniPeak v{window.versions.anidesk}</span>
-            <span class="third-text">NodeJS v{window.versions.node}</span>
-            <span class="third-text">Electron v{window.versions.electron}</span>
-            <span class="third-text">Chrome v{window.versions.chrome}</span>
-        </div>
-        <div class="links-info flex-row">
-            
-        </div>
     </div>
     <div class="settings-page">
         {#key viewInfo}

@@ -1,4 +1,5 @@
 <script>
+    import { startBubbles } from "../stores/bubbles.js";
     import ContinueWatch from "./ContinueWatch.svelte";
     import { tick, onMount } from "svelte";
     import { navLayout, toggleNav } from "../stores/navLayout.js";
@@ -81,19 +82,21 @@
         const flights = buttons().map((b, i) => {
             const z = b.getBoundingClientRect();
             const dx = (from[i]?.left ?? z.left) - z.left, dy = (from[i]?.top ?? z.top) - z.top;
-            const cx = dx / 2 - dy * 0.3, cy = dy / 2 + dx * 0.3; // вершина дуги
+            const a = from[i] ?? z;
+            const top = next ? z.top < innerHeight / 2 : a.top < innerHeight / 2;
+            // угол маршрута прижат к левому краю и к верху или низу окна
+            const kx = Math.min(a.left, z.left) - z.left;
+            const ky = (top ? Math.min(a.top, z.top) : Math.max(a.top, z.top)) - z.top;
             const frames = Array.from({ length: 21 }, (_, k) => {
-                const t = k / 20, u = 1 - t;
-                return {
-                    translate: `${u * u * dx + 2 * u * t * cx}px ${u * u * dy + 2 * u * t * cy}px`,
-                    scale: String(1 - 0.3 * Math.sin(Math.PI * t)),
-                };
+                const t = k / 20, u = 1 - t, c = 3 * u * t;
+                return { translate: `${u * u * u * dx + c * kx}px ${u * u * u * dy + c * ky}px` };
             });
             return b.animate(frames, { duration: 620, delay: i * 35, easing: "cubic-bezier(.5,0,.2,1)", fill: "backwards" }).finished;
         });
         Promise.allSettled(flights).then(() => delete root.dataset.flying);
     }
     onMount(() => navLayout.subscribe(relayout));
+    onMount(startBubbles);
 
     function hotkey(e) {
         if (e.code !== "Tab" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -102,38 +105,6 @@
         if (!e.repeat) toggleNav();
     }
 
-    function gummy(menu) {
-        const pill = document.createElement("i");
-        pill.className = "gum";
-        menu.prepend(pill);
-        let last = null;
-        const move = () => {
-            const el = !menu.dataset.flying && menu.querySelector(".left-menu-button.selected");
-            pill.style.opacity = el ? 1 : 0;
-            if (!el) return void (last = null);
-            const m = menu.getBoundingClientRect(), r = el.getBoundingClientRect();
-            const to = { left: r.left - m.left + 4, top: r.top - m.top + 4, width: r.width - 8, height: r.height - 8 };
-            const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + "px"]));
-            if (last && last.top === to.top && last.left === to.left) return;
-            Object.assign(pill.style, px(to));
-            if (last) {
-                const left = Math.min(last.left, to.left), top = Math.min(last.top, to.top);
-                const mid = {
-                    left, top,
-                    width: Math.max(last.left + last.width, to.left + to.width) - left,
-                    height: Math.max(last.top + last.height, to.top + to.height) - top,
-                };
-                const side = last.left === to.left;
-                pill.animate([px(last), { ...px(mid), scale: side ? ".7 1" : "1 .7", offset: 0.45 }, px(to)],
-                    { duration: 420, easing: "ease-in-out" });
-            }
-            last = to;
-        };
-        const obs = new MutationObserver(move);
-        obs.observe(menu, { subtree: true, attributes: true, attributeFilter: ["class", "data-flying"] });
-        requestAnimationFrame(move);
-        return { destroy: () => obs.disconnect() };
-    }
 
     $: nCount = $notificationCount;
 
@@ -207,7 +178,6 @@
 <div
     bind:this={root}
     class:island
-    use:gummy
     class="left-menu menu-hidden unselectable"
     class:hide={viewportComponent == views[Pages.PLAYER]}
 >
@@ -302,9 +272,9 @@
 
 <style>
     .left-menu { position: relative; }
-    .left-menu :global(.gum) { position: absolute; border-radius: 22px;
-        background: var(--alt-gray-background-color); z-index: -1; pointer-events: none; }
-    .left-menu :global(.left-menu-button.selected) { background: transparent; }
+    .top-menu-content { position: relative; }
+    .top-menu-content :global(.left-menu-button) { position: relative; z-index: 1; }
+    .top-menu-content :global(.left-menu-button.selected) { background: transparent; }
     .left-menu {
         display: flex;
         flex-direction: column;
@@ -347,6 +317,7 @@
     .island :global(.left-menu-button) { width: 56px; height: 56px; border-radius: 28px; }
     .island .search-slot { position: absolute; left: calc(100% + 14px); top: 0; width: 64px; height: 64px;
         align-items: center; border-radius: 50%; background: var(--alt-background-color); }
-    .island .avatar-slot { position: fixed; top: 44px; right: 20px; width: 56px; }
-    .island .bottom-menu-content { position: fixed; top: 44px; right: 84px; width: auto; margin: 0; flex-direction: row; }
+    .island .avatar-slot { position: fixed; top: 36px; right: 16px; width: 48px; }
+    .island .bottom-menu-content { position: fixed; top: 36px; right: 72px; width: auto; margin: 0; flex-direction: row; }
+    .island .bottom-menu-content :global(.left-menu-button), .island .avatar-slot :global(.left-menu-button) { width: 48px; height: 48px; }
 </style>

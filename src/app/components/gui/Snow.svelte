@@ -2,7 +2,29 @@
     import { onMount } from "svelte";
     import { newYear } from "../stores/newYear.js";
     let canvas, W, H, hidden = false, balls = [], drag = null, uid = 0;
+    const N = 48, MAX = 13;
+    let snow = Array.from({ length: N }, () => 7 + Math.random() * 5);
+    let box = null, sparks = [], cap = "";
     const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.03 + Math.random() * 0.05, p: Math.random() * 6 }));
+    const span = () => ({ x0: box.left + 24, w: box.width - 48 });
+    const column = (x) => Math.floor(((x - span().x0) / span().w) * N);
+    const covered = (b) => balls.some((o) => o.on === b.id);
+    const below = (b) => balls.find((o) => o.id === b.on);
+    const height = (b) => (b ? 1 + height(below(b)) : 0);
+
+    // положение кома считается от островка, поэтому при изменении окна он не «летает»
+    function place(b) {
+        if (b === drag?.b) return;
+        const base = below(b);
+        if (base) {
+            place(base);
+            b.x = base.x;
+            b.y = base.y - base.r - b.r * 0.75;
+        } else {
+            b.x = span().x0 + b.u * span().w;
+            b.y = box.top + 2 - b.r;
+        }
+    }
 
     onMount(() => {
         let raf, last = performance.now();
@@ -10,16 +32,38 @@
             const dt = Math.min(now - last, 50) / 1000;
             last = now;
             hidden = !!document.querySelector("#viewport video");
+            box = document.querySelector("#viewport .releases-type, #viewport .feed nav")?.getBoundingClientRect() ?? null;
             if (canvas && !hidden) {
                 const c = canvas.getContext("2d");
                 c.clearRect(0, 0, W, H);
                 c.fillStyle = "#fff9";
                 for (const f of flakes) {
+                    const before = f.y * H;
                     f.y = (f.y + f.v * dt) % 1;
+                    const x = f.x * W + Math.sin(now / 1200 + f.p) * 18;
+                    const i = box ? column(x) : -1;
+                    if (i >= 0 && i < N && before < box.top && f.y * H >= box.top) {
+                        snow[i] = Math.min(MAX, snow[i] + 1.5); // снежинка легла на островок
+                        f.y = 0;
+                    }
                     c.beginPath();
-                    c.arc(f.x * W + Math.sin(now / 1200 + f.p) * 18, f.y * H, f.r, 0, 7);
+                    c.arc(x, f.y * H, f.r, 0, 7);
                     c.fill();
                 }
+            }
+            snow = snow.map((h) => Math.min(MAX, h + dt * 0.15));
+            sparks = sparks.filter((p) => (p.life -= dt) > 0);
+            for (const p of sparks) {
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vy += 240 * dt;
+            }
+            if (box) {
+                const { x0, w } = span(), y = box.top + 3;
+                const pts = snow.map((h, i) => `${x0 + ((i + 0.5) / N) * w} ${y - h - (h > 1 ? 1 : 0)}`);
+                cap = `M${x0 - 6} ${y} L${pts.join(" L")} L${x0 + w + 6} ${y}Z`;
+                balls.forEach(place);
+                balls = balls;
             }
             raf = requestAnimationFrame(draw);
         };
@@ -27,16 +71,12 @@
         return () => cancelAnimationFrame(raf);
     });
 
-    const covered = (b) => balls.some((o) => o.on === b.id);
-    const below = (b) => balls.find((o) => o.id === b.on);
-    const height = (b) => (b ? 1 + height(below(b)) : 0);
-
     function roll(e) {
         if (e.button !== 0) return;
         e.preventDefault();
-        const b = { id: ++uid, x: e.clientX, y: H - 18, r: 8, on: null };
-        balls = [...balls, b];
+        const b = { id: ++uid, x: e.clientX, y: box.top - 4, r: 4, u: 0, on: null };
         drag = { b, x: e.clientX, grow: true };
+        balls = [...balls, b];
     }
     function grab(e, b) {
         if (e.button !== 0 || covered(b)) return;
@@ -45,26 +85,30 @@
         drag = { b, x: e.clientX, grow: false };
     }
     function move(e) {
-        if (!drag) return;
+        if (!drag || !box) return;
         const b = drag.b;
-        if (drag.grow) b.r = Math.min(44, b.r + Math.abs(e.clientX - drag.x) * 0.08);
+        if (drag.grow) {
+            const from = column(Math.min(drag.x, e.clientX)), to = column(Math.max(drag.x, e.clientX));
+            for (let i = Math.max(0, from); i <= Math.min(N - 1, to) && b.r < 16; i++) {
+                if (snow[i] < 1) continue;
+                b.r = Math.min(16, Math.sqrt(b.r * b.r + snow[i] * 2.2));
+                snow[i] = 0;
+                for (let k = 0; k < 3; k++) sparks.push({ x: e.clientX, y: box.top - 6, vx: (Math.random() - 0.5) * 120, vy: -40 - Math.random() * 90, life: 0.6 });
+            }
+        }
         drag.x = b.x = e.clientX;
-        b.y = drag.grow ? H - 10 - b.r : e.clientY;
-        balls = balls;
+        b.y = drag.grow ? box.top + 2 - b.r : e.clientY;
     }
     function drop() {
-        if (!drag) return;
+        if (!drag || !box) return;
         const b = drag.b;
         drag = null;
-        if (b.r < 14) return void (balls = balls.filter((o) => o !== b));
+        if (b.r < 8) return void (balls = balls.filter((o) => o !== b));
         const base = balls.find((o) => o !== b && !covered(o) && height(o) < 3 && Math.abs(o.x - b.x) < o.r);
         if (base) {
-            b.r = Math.min(b.r, base.r * 0.78);
+            b.r = Math.min(b.r, base.r * 0.8);
             b.on = base.id;
-            b.x = base.x;
-            b.y = base.y - base.r - b.r * 0.75;
-        } else b.y = H - 10 - b.r;
-        balls = balls;
+        } else b.u = Math.max(0, Math.min(1, (b.x - span().x0) / span().w));
     }
     function crush(e, b) {
         e.preventDefault();
@@ -78,9 +122,12 @@
 
 {#if $newYear === "on" && !hidden}
     <canvas bind:this={canvas} width={W} height={H}></canvas>
-    <svg width={W} height={H}>
-        <path class="hit" onmousedown={roll} role="presentation" fill="#e8ecf8"
-            d="M0 {H} V{H - 12} Q{W * 0.12} {H - 24} {W * 0.25} {H - 13} T{W * 0.5} {H - 14} T{W * 0.75} {H - 12} T{W} {H - 16} V{H}Z" />
+    <svg width={W} height={H} style:display={box ? null : "none"}>
+        {#if box}
+            <path d={cap} fill="#eef2ff" />
+            <rect class="hit" x={box.left + 18} y={box.top - 15} width={Math.max(0, box.width - 36)} height="17" fill="transparent" role="presentation" onmousedown={roll} />
+        {/if}
+        {#each sparks as p}<circle cx={p.x} cy={p.y} r={p.life * 4} fill="#fff" />{/each}
         {#each balls as b (b.id)}
             <circle class="hit" cx={b.x} cy={b.y} r={b.r} fill="#f4f7ff" stroke="#b9c4e0" role="presentation"
                 onmousedown={(e) => grab(e, b)} oncontextmenu={(e) => crush(e, b)} />

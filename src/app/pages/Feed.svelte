@@ -9,7 +9,7 @@
         const id = ++run, t = tab;
         state = "load";
         try {
-            const res = await (t === 0 ? anixApi.feed.my(next) : t === 1 ? anixApi.feed.latest(next) : subscriptions(next));
+            const res = await (t === 0 ? anixApi.client.call({ path: `/feed/my/all/${next}`, method: "POST", json: {} }).catch(() => anixApi.feed.my(next)) : t === 1 ? anixApi.feed.latest(next) : subscriptions(next));
             if (id !== run) return;
             const list = res?.content ?? [];
             items = next ? [...items, ...list] : list;
